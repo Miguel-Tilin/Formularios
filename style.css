@@ -1,0 +1,134 @@
+/* IMPORTAR FUENTES */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+/* VARIABLES DE COLOR */
+:root {
+    --neon-cyan: #00f3ff;
+    --neon-green: #39ff14;  /* Validado */
+    --neon-red: #ff073a;    /* Error */
+    --gold: #FFD700;        /* Premium */
+    --bg-dark: #050510;
+}
+
+/* BASE */
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Inter', sans-serif;
+}
+
+/* FONDO CYBER GRID (Cuadrícula) */
+.cyber-grid {
+    background-image: 
+        linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center top;
+    /* Efecto viñeta */
+    mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}
+
+/* INPUTS ESTILO DARK */
+.input-field {
+    background-color: rgba(10, 10, 20, 0.6) !important; 
+    backdrop-filter: blur(5px);
+    color: white !important;
+}
+
+/* LABEL FLOTANTE */
+.peer:focus ~ label,
+.peer:not(:placeholder-shown) ~ label {
+    top: -12px !important;
+    background-color: #000 !important;
+    color: var(--neon-cyan) !important;
+    font-size: 0.75rem;
+    padding: 0 5px;
+    border-radius: 4px;
+    border: 1px solid #333;
+}
+
+/* --- VALIDACIÓN VISUAL (VERDE vs ROJO) --- */
+
+/* Correcto (Verde) */
+.valid-field {
+    border-color: var(--neon-green) !important;
+    box-shadow: 0 0 8px rgba(57, 255, 20, 0.3) !important;
+    background-color: rgba(57, 255, 20, 0.05) !important;
+}
+.valid-field ~ label {
+    color: var(--neon-green) !important;
+    border-color: var(--neon-green) !important;
+}
+.valid-field ~ .status-icon {
+    color: var(--neon-green);
+    text-shadow: 0 0 5px var(--neon-green);
+}
+
+/* Incorrecto (Rojo) */
+.invalid-field {
+    border-color: var(--neon-red) !important;
+    box-shadow: 0 0 8px rgba(255, 7, 58, 0.4) !important;
+    animation: shake 0.3s ease-in-out;
+}
+.invalid-field ~ label {
+    color: var(--neon-red) !important;
+    border-color: var(--neon-red) !important;
+}
+.invalid-field ~ .status-icon {
+    color: var(--neon-red);
+    text-shadow: 0 0 5px var(--neon-red);
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* --- TARJETAS DE MEMBRESÍA --- */
+
+/* 1. PREMIUM (GOLD) */
+input[type="radio"]:checked ~ .gold-card {
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6), inset 0 0 10px rgba(255, 215, 0, 0.2);
+    transform: translateY(-2px);
+}
+input[type="radio"]:checked ~ .gold-card i,
+input[type="radio"]:checked ~ .gold-card span {
+    color: var(--gold) !important;
+    text-shadow: 0 0 8px var(--gold);
+}
+input[type="radio"]:checked ~ .gold-card .gold-bg {
+    opacity: 1;
+}
+
+/* 2. NORMAL (MULTICOLOR RGB) */
+@keyframes rgbCycle {
+    0% { border-color: #ff0000; box-shadow: 0 0 15px #ff0000; }
+    15% { border-color: #ff00ff; box-shadow: 0 0 15px #ff00ff; }
+    30% { border-color: #0000ff; box-shadow: 0 0 15px #0000ff; }
+    45% { border-color: #00ffff; box-shadow: 0 0 15px #00ffff; }
+    60% { border-color: #00ff00; box-shadow: 0 0 15px #00ff00; }
+    75% { border-color: #ffff00; box-shadow: 0 0 15px #ffff00; }
+    90% { border-color: #ff0000; box-shadow: 0 0 15px #ff0000; }
+    100% { border-color: #ff0000; box-shadow: 0 0 15px #ff0000; }
+}
+
+input[type="radio"]:checked ~ .rgb-card {
+    animation: rgbCycle 3s linear infinite;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+input[type="radio"]:checked ~ .rgb-card i,
+input[type="radio"]:checked ~ .rgb-card span {
+    color: white !important;
+    text-shadow: 0 0 5px white;
+}
+input[type="radio"]:checked ~ .rgb-card .rgb-bg {
+    opacity: 1;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--neon-cyan); }
